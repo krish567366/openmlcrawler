@@ -26,7 +26,7 @@ setup(
     description="A unified framework for crawling and preparing ML-ready datasets",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/openmlcrawler",
+    url="https://github.com/krish567366/openmlcrawler",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 3 - Alpha",

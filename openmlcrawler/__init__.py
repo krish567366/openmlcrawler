@@ -18,6 +18,14 @@ from .core.crawler import crawl_and_prepare
 from .core.exporter import export_dataset
 from .core.schema import prepare_for_ml
 from .connectors.weather import load_weather_dataset
+from .connectors.social_media import (
+    load_twitter_dataset, load_reddit_dataset, load_facebook_dataset,
+    TwitterConnector, RedditConnector, FacebookConnector
+)
+from .connectors.government import (
+    load_us_gov_dataset, load_eu_gov_dataset, load_uk_gov_dataset, load_india_gov_dataset,
+    USGovernmentConnector, EUOpenDataConnector, UKGovernmentConnector, IndianGovernmentConnector
+)
 from .core.utils import search_open_data
 
 # Advanced modules
@@ -100,7 +108,7 @@ def load_dataset(connector_name, **kwargs):
     Load dataset from built-in connectors.
 
     Args:
-        connector_name (str): Name of the connector (e.g., 'weather', 'finance')
+        connector_name (str): Name of the connector (e.g., 'weather', 'twitter', 'us_gov')
         **kwargs: Connector-specific parameters
 
     Returns:
@@ -108,6 +116,20 @@ def load_dataset(connector_name, **kwargs):
     """
     if connector_name == "weather":
         return load_weather_dataset(**kwargs)
+    elif connector_name == "twitter":
+        return load_twitter_dataset(**kwargs)
+    elif connector_name == "reddit":
+        return load_reddit_dataset(**kwargs)
+    elif connector_name == "facebook":
+        return load_facebook_dataset(**kwargs)
+    elif connector_name == "us_gov":
+        return load_us_gov_dataset(**kwargs)
+    elif connector_name == "eu_gov":
+        return load_eu_gov_dataset(**kwargs)
+    elif connector_name == "uk_gov":
+        return load_uk_gov_dataset(**kwargs)
+    elif connector_name == "india_gov":
+        return load_india_gov_dataset(**kwargs)
     else:
         raise ValueError(f"Unknown connector: {connector_name}")
 
@@ -118,6 +140,24 @@ __all__ = [
     "export_dataset",
     "prepare_for_ml",
     "search_open_data",
+
+    # Social media connectors
+    "load_twitter_dataset",
+    "load_reddit_dataset",
+    "load_facebook_dataset",
+    "TwitterConnector",
+    "RedditConnector",
+    "FacebookConnector",
+
+    # Government data connectors
+    "load_us_gov_dataset",
+    "load_eu_gov_dataset",
+    "load_uk_gov_dataset",
+    "load_india_gov_dataset",
+    "USGovernmentConnector",
+    "EUOpenDataConnector",
+    "UKGovernmentConnector",
+    "IndianGovernmentConnector",
 
     # Data quality and validation
     "assess_data_quality",

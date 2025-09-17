@@ -1,0 +1,120 @@
+site_name: OpenML Crawler
+site_description: A unified framework for crawling and preparing ML-ready datasets
+site_author: Krishna Bajpai & Vedanshi Gupta
+site_url: https://krish567366.github.io/openmlcrawler/
+
+
+# Repository
+repo_name: openmlcrawler
+repo_url: https://github.com/krish567366/openmlcrawler
+
+# Navigation
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quick-start.md
+    - Configuration: getting-started/configuration.md
+  - User Guide:
+    - Core Features: user-guide/core-features.md
+    - Connectors:
+      - Overview: user-guide/connectors/index.md
+      - Weather: user-guide/connectors/weather.md
+      - Social Media: user-guide/connectors/social-media.md
+      - Government Data: user-guide/connectors/government.md
+      - Finance: user-guide/connectors/finance.md
+      - News: user-guide/connectors/news.md
+      - Health: user-guide/connectors/health.md
+    - Data Processing: user-guide/data-processing.md
+    - Quality & Privacy: user-guide/quality-privacy.md
+    - Search & Discovery: user-guide/search-discovery.md
+    - Cloud Integration: user-guide/cloud-integration.md
+    - Workflow Orchestration: user-guide/workflow-orchestration.md
+    - Advanced Features: user-guide/advanced-features.md
+  - API Reference:
+    - Core API: api-reference/core.md
+    - Connectors: api-reference/connectors.md
+    - Data Processing: api-reference/data-processing.md
+    - Quality & Privacy: api-reference/quality-privacy.md
+    - Search & Discovery: api-reference/search-discovery.md
+    - Cloud Integration: api-reference/cloud-integration.md
+    - CLI Reference: api-reference/cli.md
+  - Tutorials:
+    - Basic Usage: tutorials/basic-usage.md
+    - Advanced Workflows: tutorials/advanced-workflows.md
+    - Custom Connectors: tutorials/custom-connectors.md
+    - ML Integration: tutorials/ml-integration.md
+  - Development:
+    - Contributing: development/contributing.md
+    - Architecture: development/architecture.md
+    - Testing: development/testing.md
+    - Deployment: development/deployment.md
+  - About:
+    - Changelog: about/changelog.md
+    - Roadmap: about/roadmap.md
+    - License: about/license.md
+
+# Theme
+theme:
+  name: material
+  palette:
+    primary: blue
+    accent: blue
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - toc.integrate
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.annotation
+    - content.code.copy
+
+# Plugins
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: google
+            show_source: true
+            show_root_heading: true
+            show_object_full_path: false
+            show_category_heading: true
+            show_labels: true
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+
+# Extensions
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  # - pymdownx.emoji:
+  #     emoji_index: twemoji
+  #     emoji_generator: to_svg
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+
+# Extra
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/krish567366/openmlcrawler
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/openmlcrawler/
+
+  generator: false

@@ -130,7 +130,7 @@ Examples:
 
     # Load command
     load_parser = subparsers.add_parser('load', help='Load data from built-in connectors')
-    load_parser.add_argument('connector', help='Connector name (weather, finance, etc.)')
+    load_parser.add_argument('connector', help='Connector name (weather, twitter, reddit, facebook, us_gov, eu_gov, uk_gov, india_gov)')
     load_parser.add_argument('--output', '-o', help='Output file path')
     load_parser.add_argument('--format', choices=['csv', 'json', 'parquet'], default='csv',
                            help='Output format')
@@ -138,6 +138,19 @@ Examples:
     # Weather-specific options
     load_parser.add_argument('--location', help='Location for weather data')
     load_parser.add_argument('--days', type=int, default=7, help='Number of forecast days')
+
+    # Social media options
+    load_parser.add_argument('--query', help='Search query for social media/twitter')
+    load_parser.add_argument('--bearer-token', help='Twitter API bearer token')
+    load_parser.add_argument('--subreddit', help='Subreddit name for Reddit data')
+    load_parser.add_argument('--client-id', help='Reddit API client ID')
+    load_parser.add_argument('--client-secret', help='Reddit API client secret')
+    load_parser.add_argument('--page-id', help='Facebook page ID')
+    load_parser.add_argument('--access-token', help='Facebook/Reddit API access token')
+
+    # Government data options
+    load_parser.add_argument('--api-key', help='API key for government data services')
+    load_parser.add_argument('--limit', type=int, default=100, help='Maximum number of results')
 
     # Crawl command
     crawl_parser = subparsers.add_parser('crawl', help='Crawl data from URL')
@@ -337,6 +350,13 @@ Examples:
 def handle_load(args: argparse.Namespace):
     """Handle load command."""
     try:
+        from .connectors.social_media import (
+            load_twitter_dataset, load_reddit_dataset, load_facebook_dataset
+        )
+        from .connectors.government import (
+            load_us_gov_dataset, load_eu_gov_dataset, load_uk_gov_dataset, load_india_gov_dataset
+        )
+
         if args.connector == 'weather':
             if not args.location:
                 print("Error: --location is required for weather connector")
@@ -345,8 +365,76 @@ def handle_load(args: argparse.Namespace):
             df = load_weather_dataset(location=args.location, days=args.days)
             print(f"Loaded weather data: {len(df)} records")
 
+        elif args.connector == 'twitter':
+            if not hasattr(args, 'query') or not args.query:
+                print("Error: --query is required for twitter connector")
+                return 1
+
+            df = load_twitter_dataset(
+                query=args.query,
+                bearer_token=getattr(args, 'bearer_token', None),
+                max_results=getattr(args, 'max_results', 100)
+            )
+            print(f"Loaded Twitter data: {len(df)} tweets")
+
+        elif args.connector == 'reddit':
+            if not hasattr(args, 'subreddit') or not args.subreddit:
+                print("Error: --subreddit is required for reddit connector")
+                return 1
+
+            df = load_reddit_dataset(
+                subreddit=args.subreddit,
+                client_id=getattr(args, 'client_id', None),
+                client_secret=getattr(args, 'client_secret', None),
+                limit=getattr(args, 'limit', 100)
+            )
+            print(f"Loaded Reddit data: {len(df)} posts")
+
+        elif args.connector == 'facebook':
+            if not hasattr(args, 'page_id') or not args.page_id:
+                print("Error: --page-id is required for facebook connector")
+                return 1
+
+            df = load_facebook_dataset(
+                page_id=args.page_id,
+                access_token=getattr(args, 'access_token', None),
+                limit=getattr(args, 'limit', 100)
+            )
+            print(f"Loaded Facebook data: {len(df)} posts")
+
+        elif args.connector == 'us_gov':
+            df = load_us_gov_dataset(
+                query=getattr(args, 'query', ''),
+                api_key=getattr(args, 'api_key', None),
+                limit=getattr(args, 'limit', 100)
+            )
+            print(f"Loaded US Government data: {len(df)} datasets")
+
+        elif args.connector == 'eu_gov':
+            df = load_eu_gov_dataset(
+                query=getattr(args, 'query', ''),
+                limit=getattr(args, 'limit', 100)
+            )
+            print(f"Loaded EU Government data: {len(df)} datasets")
+
+        elif args.connector == 'uk_gov':
+            df = load_uk_gov_dataset(
+                query=getattr(args, 'query', ''),
+                limit=getattr(args, 'limit', 100)
+            )
+            print(f"Loaded UK Government data: {len(df)} datasets")
+
+        elif args.connector == 'india_gov':
+            df = load_india_gov_dataset(
+                query=getattr(args, 'query', ''),
+                api_key=getattr(args, 'api_key', None),
+                limit=getattr(args, 'limit', 100)
+            )
+            print(f"Loaded Indian Government data: {len(df)} datasets")
+
         else:
             print(f"Error: Unknown connector '{args.connector}'")
+            print("Available connectors: weather, twitter, reddit, facebook, us_gov, eu_gov, uk_gov, india_gov")
             return 1
 
         # Export if output specified
@@ -973,6 +1061,16 @@ def handle_healing(args: argparse.Namespace):
     except Exception as e:
         print(f"Error in self-healing operation: {e}")
         return 1
+
+def handle_web(args: argparse.Namespace):
+    """Handle web command."""
+    print("Web UI functionality not yet implemented")
+    return 1
+
+def handle_stream(args: argparse.Namespace):
+    """Handle stream command."""
+    print("Streaming functionality not yet implemented")
+    return 1
 
 def main():
     """Main CLI entry point."""

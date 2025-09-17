@@ -1,8 +1,9 @@
 # OpenML Crawler
 
-[### 🛠️ **Developer & User Tools**](https://github.com/openmlproject/openmlcrawler/)[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Documentation](https://readthedocs.org/projects/openmlcrawler/badge/?version=latest)](https://openmlcrawler.readthedocs.io/)
+[![Documentation](https://readthedocs.org/projects/openmlcrawler/badge/?version=latest)](https://krish567366.github.io/openmlcrawler/)
+[![DOI](https://zenodo.org/badge/1058899260.svg)](https://doi.org/10.5281/zenodo.17144991)
 
 A unified framework for crawling and preparing ML-ready datasets from various sources including web APIs, open data portals, and custom data sources.
 
@@ -10,12 +11,14 @@ A unified framework for crawling and preparing ML-ready datasets from various so
 
 ### 🔌 **Connectors (Free APIs + Curated Data Sources)**
 
-- **Weather**: Open-Meteo, OpenWeather, NOAA
-- **Finance**: Yahoo Finance, Alpha Vantage, CoinGecko
+- **Weather**: Open-Meteo, OpenWeather, NOAA, Weather Underground
+- **Social Media**: Twitter/X API, Reddit API, Facebook Graph API, Instagram
+- **Government Data**: US data.gov, EU Open Data, UK data.gov.uk, Indian data.gov.in
+- **Finance**: Yahoo Finance, Alpha Vantage, FRED, CoinMarketCap
 - **Knowledge**: Wikipedia, Wikidata
-- **News**: GNews, Reddit, HackerNews
+- **News**: NewsAPI, Google News, Bing News, NY Times
 - **Social/Dev**: GitHub, Stack Exchange
-- **Health**: WHO, Johns Hopkins, FDA Open Data
+- **Health**: CDC, WHO, PubMed, ClinicalTrials.gov
 - **Agriculture**: FAO, USDA, Government open data portals
 - **Energy**: EIA, IEA
 
@@ -45,7 +48,7 @@ A unified framework for crawling and preparing ML-ready datasets from various so
 - Ready-made loaders for scikit-learn, PyTorch, TensorFlow
 - Streaming mode for big data (generator-based)
 
-### � **Advanced Data Quality & Privacy**
+### 🔒 **Advanced Data Quality & Privacy**
 
 - **Data Quality Assessment**: Missing data analysis, duplicate detection, outlier analysis, trust scoring
 - **PII Detection**: Automatic detection of personal identifiable information
@@ -95,7 +98,7 @@ A unified framework for crawling and preparing ML-ready datasets from various so
 - **ML Data Preparation**: One-click ML-ready data preparation
 - **Model Evaluation**: Automated model performance assessment
 
-### �🛠️ **Developer & User Tools**
+### 🛠️ **Developer & User Tools**
 
 - CLI tool (`openmlcrawler fetch ...`)
 - Config-driven pipelines (YAML/JSON configs)
@@ -111,7 +114,7 @@ A unified framework for crawling and preparing ML-ready datasets from various so
 pip install openmlcrawler
 
 # Or install from source
-git clone https://github.com/yourusername/openmlcrawler.git
+git clone https://github.com/krish567366/openmlcrawler.git
 cd openmlcrawler
 pip install -e .
 ```
@@ -125,6 +128,18 @@ from openmlcrawler import load_dataset
 
 # Weather data
 df = load_dataset("weather", location="Delhi", days=7)
+print(df.head())
+
+# Twitter data
+df = load_dataset("twitter", query="machine learning", max_results=50)
+print(df.head())
+
+# Reddit data
+df = load_dataset("reddit", subreddit="MachineLearning", limit=25)
+print(df.head())
+
+# US Government data
+df = load_dataset("us_gov", query="climate change", limit=20)
 print(df.head())
 ```
 
@@ -598,6 +613,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [x] Streaming data processing
 - [x] Advanced ML model training pipelines
 - [x] Real-time data monitoring
+- [x] Social media connectors (Twitter/X, Reddit, Facebook)
+- [x] Government portal connectors (US, EU, UK, India)
 
 ### 🚧 **In Development**
 
@@ -610,3 +627,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [ ] Automated data lineage tracking
 - [ ] Integration with MLflow and other MLOps tools
 - [ ] Support for graph databases and knowledge graphs
+ 
+ 

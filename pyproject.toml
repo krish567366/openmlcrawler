@@ -68,10 +68,10 @@ async = [
 openmlcrawler = "openmlcrawler.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/yourusername/openmlcrawler"
-Documentation = "https://openmlcrawler.readthedocs.io/"
-Repository = "https://github.com/yourusername/openmlcrawler"
-Issues = "https://github.com/yourusername/openmlcrawler/issues"
+Homepage = "https://github.com/krish567366/openmlcrawler"
+Documentation = "https://krish567366.github.io/openmlcrawler/"
+Repository = "https://github.com/krish567366/openmlcrawler"
+Issues = "https://github.com/krish567366/openmlcrawler/issues"
 
 [tool.setuptools]
 packages = ["openmlcrawler"]
