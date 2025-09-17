@@ -1,0 +1,63 @@
+{
+  "nodes": [
+    {
+      "node_id": "hospital_a",
+      "host": "192.168.1.100",
+      "port": 8081,
+      "dataset_info": {
+        "name": "patient_data_a",
+        "size": 10000,
+        "features": ["age", "blood_pressure", "cholesterol", "diagnosis"],
+        "target": "heart_disease"
+      },
+      "capabilities": ["training", "inference"],
+      "status": "idle"
+    },
+    {
+      "node_id": "hospital_b",
+      "host": "192.168.1.101",
+      "port": 8082,
+      "dataset_info": {
+        "name": "patient_data_b",
+        "size": 8500,
+        "features": ["age", "blood_pressure", "cholesterol", "diagnosis"],
+        "target": "heart_disease"
+      },
+      "capabilities": ["training", "inference"],
+      "status": "idle"
+    },
+    {
+      "node_id": "clinic_c",
+      "host": "192.168.1.102",
+      "port": 8083,
+      "dataset_info": {
+        "name": "patient_data_c",
+        "size": 12000,
+        "features": ["age", "blood_pressure", "cholesterol", "diagnosis"],
+        "target": "heart_disease"
+      },
+      "capabilities": ["training", "inference"],
+      "status": "idle"
+    },
+    {
+      "node_id": "research_center_d",
+      "host": "192.168.1.103",
+      "port": 8084,
+      "dataset_info": {
+        "name": "patient_data_d",
+        "size": 7500,
+        "features": ["age", "blood_pressure", "cholesterol", "diagnosis"],
+        "target": "heart_disease"
+      },
+      "capabilities": ["training", "inference"],
+      "status": "idle"
+    }
+  ],
+  "coordinator": {
+    "host": "192.168.1.10",
+    "port": 8080,
+    "max_rounds": 10,
+    "min_clients": 3,
+    "aggregation_method": "fedavg"
+  }
+}
